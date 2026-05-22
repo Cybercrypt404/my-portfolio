@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --fg: #ffffff;
+  --red: #ff0033;
+  --dark-red: #8b0000;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+}
+
+.cyber-grid {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,0,51,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -2;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,0,0,0.05),
+    transparent 3px,
+    transparent 6px
+  );
+  animation: flicker 4s infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.05; }
+}
+
+.glitch {
+  position: relative;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.glitch::before {
+  color: var(--red);
+  top: -2px;
+  animation: glitchTop 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  color: #00ffff;
+  top: 2px;
+  animation: glitchBottom 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitchTop {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(-1px, -1px); }
+  60% { transform: translate(-3px, 1px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitchBottom {
+  0% { transform: translate(0); }
+  20% { transform: translate(2px, -1px); }
+  40% { transform: translate(1px, 1px); }
+  60% { transform: translate(3px, -1px); }
+  100% { transform: translate(0); }
+}
+
+.card {
+  background: rgba(10,10,10,0.9);
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--red);
+  box-shadow: 0 0 25px rgba(255,0,51,0.25);
+  transform: translateY(-4px);
+}
+
+.fade {
+  animation: fadeUp 0.8s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  background: var(--red);
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: var(--dark-red);
+  box-shadow: 0 0 15px rgba(255,0,51,0.4);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff0033;
+  border-radius: 10px;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1a1a;
+  box-shadow: 0 0 10px rgba(255, 0, 51, 0.6);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff0033 #000000;
+}
